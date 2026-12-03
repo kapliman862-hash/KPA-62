@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fintrack-keuangan-harian
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TIMEZONE
+        value: Asia/Jakarta
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ALLOWED_TELEGRAM_USERNAMES
+        value: rzaaaazaar
+      - key: ALLOWED_TELEGRAM_USER_IDS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
